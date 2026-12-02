@@ -58,6 +58,12 @@ function authHeaders() {
   return { Authorization: `Bearer ${me.token}` };
 }
 
+// The server no longer knows this token (device removed or DB reset): start over at registration.
+function forgetDevice() {
+  localStorage.removeItem("hearth_device");
+  location.reload();
+}
+
 async function registerDevice() {
   const overlay = document.getElementById("register-overlay");
   const form = document.getElementById("register-form");
@@ -95,7 +101,7 @@ async function registerDevice() {
     }
     submit.disabled = false;
     if (!res.ok) {
-      const detail = (await res.json()).detail;
+      const detail = (await res.json().catch(() => ({}))).detail;
       error.textContent =
         "Registration failed: " + (typeof detail === "string" ? detail : "check the code and try again.");
       error.hidden = false;
@@ -110,6 +116,7 @@ async function registerDevice() {
 
 async function loadDevices() {
   const res = await fetch("/devices", { headers: authHeaders() });
+  if (res.status === 401) return forgetDevice();
   devices = await res.json();
   renderDeviceList();
 }
@@ -296,7 +303,7 @@ function connectWebSocket() {
       loadDevices();
     }
   };
-  socket.onclose = () => setTimeout(connectWebSocket, 2000);
+  socket.onclose = (e) => (e.code === 4401 ? forgetDevice() : setTimeout(connectWebSocket, 2000));
 }
 
 function notify(message) {
@@ -358,8 +365,7 @@ document.getElementById("remove-device-btn").addEventListener("click", async () 
   }
   clearTimeout(removeTimer);
   await fetch(`/devices/${me.id}`, { method: "DELETE", headers: authHeaders() });
-  localStorage.removeItem("hearth_device");
-  location.reload();
+  forgetDevice();
 });
 
 async function checkStorage() {

@@ -1,8 +1,7 @@
-# Adjust the hostname:port to match your actual homebot setup and
-# whatever port is free alongside Hermes and anything else already
-# running there. Cert paths are wherever `mkcert` wrote them.
-homebot.local:8443 {
-	tls /etc/hearth/certs/homebot.local.pem /etc/hearth/certs/homebot.local-key.pem
+# Adjust the hostname:port to match your server and a free port.
+# Cert paths are wherever `mkcert` wrote them.
+hearth.local:8443 {
+	tls /etc/hearth/certs/hearth.local.pem /etc/hearth/certs/hearth.local-key.pem
 	reverse_proxy 127.0.0.1:8000
 }
 
@@ -10,7 +9,7 @@ homebot.local:8443 {
 # CA above in the first place, so it can't itself be behind that CA's TLS.
 # Only serves /etc/hearth/ca-public (the root CA + QR code + instructions),
 # never the private key in /etc/hearth/certs.
-http://homebot.local {
+http://hearth.local {
 	root * /etc/hearth/ca-public
 	header /rootCA.pem {
 		Content-Type "application/x-x509-ca-cert"

@@ -3,7 +3,7 @@ import uuid
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from .. import ws
 from ..auth import require_device
@@ -23,7 +23,7 @@ def insert_message(conn: sqlite3.Connection, message: dict) -> None:
 
 class SendMessageRequest(BaseModel):
     recipient_device_id: str
-    body: str
+    body: str = Field(min_length=1, max_length=10_000)
 
 
 class MessageResponse(BaseModel):

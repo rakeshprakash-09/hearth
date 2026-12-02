@@ -36,17 +36,17 @@ chmod +x mkcert-v*-linux-amd64 && sudo mv mkcert-v*-linux-amd64 /usr/local/bin/m
 mkcert -install
 
 # Generate a cert for the server's hostname
-mkcert homebot.local          # adjust to your server's actual hostname/IP
+mkcert hearth.local          # adjust to your server's actual hostname/IP
 sudo mkdir -p /etc/hearth/certs
-sudo mv homebot.local.pem homebot.local-key.pem /etc/hearth/certs/
+sudo mv hearth.local.pem hearth.local-key.pem /etc/hearth/certs/
 ```
 
 Edit `.env`:
 
 ```
 HEARTH_SERVE=https
-HEARTH_TLS_CERT=/etc/hearth/certs/homebot.local.pem
-HEARTH_TLS_KEY=/etc/hearth/certs/homebot.local-key.pem
+HEARTH_TLS_CERT=/etc/hearth/certs/hearth.local.pem
+HEARTH_TLS_KEY=/etc/hearth/certs/hearth.local-key.pem
 ```
 
 Restart: `sudo systemctl restart hearth.service`. Startup fails loudly if
@@ -58,7 +58,7 @@ Until a device trusts it, its browser will show a certificate warning.
 
 ## Option B: mkcert + Caddy, self-service device trust (recommended for multiple devices)
 
-Adds a QR-code landing page so each family member trusts the CA themselves
+Adds a QR-code landing page so each household member trusts the CA themselves
 in about 30 seconds, without you touching their phone.
 
 1. Generate the CA and a cert as in Option A, but keep `HEARTH_SERVE=http`
@@ -79,7 +79,7 @@ in about 30 seconds, without you touching their phone.
 
    ```bash
    cd <install-root>/backend
-   .venv/bin/python ../deploy/generate_ca_qr.py http://homebot.local /etc/hearth/ca-public/ca-qr.svg
+   .venv/bin/python ../deploy/generate_ca_qr.py http://hearth.local /etc/hearth/ca-public/ca-qr.svg
    ```
 
 4. Edit `deploy/Caddyfile` — set the hostname and port to your server's,
@@ -90,15 +90,15 @@ in about 30 seconds, without you touching their phone.
    sudo systemctl restart caddy
    ```
 
-   This runs two listeners: `https://homebot.local:8443` (reverse-proxied
-   to Hearth) and plain `http://homebot.local` (serves only
+   This runs two listeners: `https://hearth.local:8443` (reverse-proxied
+   to Hearth) and plain `http://hearth.local` (serves only
    `/etc/hearth/ca-public` — the CA cert, QR code, and instructions; never
    the private key in `/etc/hearth/certs`).
 
-5. On each device: scan the QR code (or open `http://homebot.local`),
+5. On each device: scan the QR code (or open `http://hearth.local`),
    follow the on-page instructions for that platform (iOS, Android, macOS,
    Windows each get their own steps), then open
-   `https://homebot.local:8443` — no more certificate warnings.
+   `https://hearth.local:8443` — no more certificate warnings.
 
 ## Option C: publicly-trusted certificate (Let's Encrypt, DNS-01)
 

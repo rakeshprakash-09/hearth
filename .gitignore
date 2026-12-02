@@ -1,4 +1,6 @@
-hearth.db
+*.db
+*.db-wal
+*.db-shm
 data/files/
 .env
 *.pem
@@ -7,3 +9,4 @@ deploy/ca-public/ca-qr.svg
 __pycache__/
 *.pyc
 .venv/
+.playwright-mcp/

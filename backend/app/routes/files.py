@@ -9,13 +9,14 @@ from fastapi.responses import FileResponse
 
 from .. import ws
 from ..auth import require_device
-from ..config import FILES_DIR, MAX_FILE_SIZE_MB
+from ..config import FILES_DIR, MAX_FILE_SIZE_MB, MAX_TOTAL_STORAGE_MB
 from ..db import get_db
 from .messages import MessageResponse, insert_message
 
 router = APIRouter()
 
 MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024
+MAX_TOTAL_STORAGE_BYTES = MAX_TOTAL_STORAGE_MB * 1024 * 1024
 CHUNK_SIZE = 1024 * 1024
 
 
@@ -32,7 +33,7 @@ def upload_file(
 
     os.makedirs(FILES_DIR, exist_ok=True)
     if shutil.disk_usage(FILES_DIR).free < MAX_FILE_SIZE_BYTES:
-        raise HTTPException(status.HTTP_507_INSUFFICIENT_STORAGE, "not enough free disk space on homebot")
+        raise HTTPException(status.HTTP_507_INSUFFICIENT_STORAGE, "not enough free disk space on the server")
 
     file_id = str(uuid.uuid4())
     stored_path = os.path.join(FILES_DIR, file_id)
@@ -47,6 +48,12 @@ def upload_file(
                         f"file exceeds {MAX_FILE_SIZE_MB}MB limit",
                     )
                 out.write(chunk)
+        used = conn.execute("SELECT COALESCE(SUM(size_bytes), 0) AS n FROM files").fetchone()["n"]
+        if used + size > MAX_TOTAL_STORAGE_BYTES:
+            raise HTTPException(
+                status.HTTP_507_INSUFFICIENT_STORAGE,
+                f"household storage limit of {MAX_TOTAL_STORAGE_MB}MB reached",
+            )
     except BaseException:
         os.remove(stored_path)
         raise

@@ -42,6 +42,8 @@ def redeem_pairing_code(conn: sqlite3.Connection, code: str, device_id: str) -> 
 if __name__ == "__main__":
     from .db import get_connection, init_db
 
+    if config.PAIRING_CODE:
+        raise SystemExit(f"HEARTH_PAIRING_CODE is set; use that reusable code: {generate_code()}")
     init_db()
     conn = get_connection()
     code = create_pairing_code(conn)

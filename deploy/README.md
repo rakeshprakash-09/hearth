@@ -1,8 +1,8 @@
 # Deploying Hearth
 
-Everything through the frontend is built and CI-tested. These steps happen on
-the server machine and on each family device. Tested end-to-end on
-Debian 13 (Python 3.13) — adjust package names for your distro.
+These steps happen on the server machine and on each household device.
+Tested end-to-end on Debian 13 (Python 3.13) — adjust package names for
+your distro.
 
 By default Hearth serves **plain HTTP directly from uvicorn** — no reverse
 proxy, no certificates, nothing to install on client devices. HTTPS is
@@ -26,7 +26,7 @@ sudo useradd -r -m -d <install-root> hearth
 # If using an existing user, just make the directory writable by them:
 sudo mkdir -p <install-root> && sudo chown <deploy-user>:<deploy-user> <install-root>
 
-git clone <this repo> <install-root>
+git clone https://github.com/rakeshprakash-09/hearth.git <install-root>
 cd <install-root>/backend
 python3 -m venv .venv            # Debian/Ubuntu: needs python3-venv package
 .venv/bin/pip install -r requirements.txt
@@ -35,7 +35,7 @@ python3 -m venv .venv            # Debian/Ubuntu: needs python3-venv package
 ## 2. Configure
 
 ```bash
-cp .env.example <install-root>/.env
+cp <install-root>/.env.example <install-root>/.env
 mkdir -p <install-root>/data/files
 ```
 
@@ -46,6 +46,9 @@ Edit `.env`:
 - `HEARTH_BIND` — `0.0.0.0` so LAN devices can reach the app (default).
 - `HEARTH_PORT` — defaults to 8000.
 - Retention/limits — 30-day retention, 200MB per-file, 5GB total by default.
+- `HEARTH_PAIRING_CODE` — if you set a reusable code, make it long and
+  random. Registration has no rate limit, so a short code can be guessed by
+  anything on the LAN.
 
 ## 3. systemd services
 

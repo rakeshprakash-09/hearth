@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from .. import pairing, ws
 from ..auth import generate_token, hash_token, require_device
@@ -14,8 +14,8 @@ router = APIRouter()
 
 
 class DeviceRegisterRequest(BaseModel):
-    name: str
-    pairing_code: str
+    name: str = Field(min_length=1, max_length=64)
+    pairing_code: str = Field(max_length=128)
 
 
 class DeviceRegisterResponse(BaseModel):

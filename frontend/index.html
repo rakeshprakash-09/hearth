@@ -48,7 +48,7 @@
         </svg>
       </label>
       <input id="file-input" type="file" hidden>
-      <input id="message-input" type="text" placeholder="Message" autocomplete="off" enterkeyhint="send" disabled>
+      <input id="message-input" type="text" maxlength="10000" placeholder="Message" autocomplete="off" enterkeyhint="send" disabled>
       <button type="submit" disabled>Send</button>
     </form>
   </main>
@@ -64,7 +64,7 @@
     </div>
     <p class="register-intro">This device isn't registered with Hearth yet. Give it a name, then enter the pairing code from whoever runs the server.</p>
     <label for="reg-name">Device name</label>
-    <input id="reg-name" type="text" required autocomplete="off" autocapitalize="words" placeholder="e.g. Rakesh's phone" enterkeyhint="next">
+    <input id="reg-name" type="text" required maxlength="64" autocomplete="off" autocapitalize="words" placeholder="e.g. Kitchen tablet" enterkeyhint="next">
     <label for="reg-code">Pairing code</label>
     <input id="reg-code" type="text" required autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="8 characters" enterkeyhint="done">
     <div id="register-error" role="alert" hidden></div>
