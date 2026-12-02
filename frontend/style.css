@@ -224,7 +224,8 @@ body {
 .back svg { display: block; }
 .back:active { background: var(--border); }
 
-#chat-peer { flex: 1; min-width: 0; }
+#chat-peer { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+#chat-peer > div { min-width: 0; }
 
 #chat-header .empty-title { color: var(--muted); font-size: 0.9rem; }
 #chat-header .avatar { width: 28px; height: 28px; font-size: 0.65rem; }

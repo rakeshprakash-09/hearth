@@ -4,6 +4,8 @@ A private, self-hosted chat and file-sharing hub for your home network.
 
 Hearth runs on one always-on machine on your LAN, for example a Raspberry Pi, an old laptop, or a home server. Each phone, laptop, or tablet on your Wi-Fi opens Hearth in a browser. Devices send 1:1 messages and files to each other. No data goes to the internet or to a third-party server. Hearth has no accounts, no cloud, no ads, and no telemetry.
 
+![The Hearth chat screen: a device list with online status on the left, and a conversation with a shared file on the right](docs/screenshot.png)
+
 ## Contents
 
 - [Features](#features)
@@ -212,6 +214,7 @@ hearth/
 │       ├── routes/               # REST endpoints: devices, messages, files
 │       └── test_*.py             # self-check scripts
 ├── frontend/                     # HTML, CSS, JavaScript, icons, web manifest
+├── docs/screenshot.png           # screenshot for this README
 └── deploy/
     ├── README.md                 # deployment procedure
     ├── HTTPS.md                  # optional HTTPS setup
